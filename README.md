@@ -1,13 +1,31 @@
 # Gulovar CLI
 
-Use Gulovar from the terminal on macOS, Linux and Windows.
+Ask an open-weight model a question from the terminal. Use a short
+model name for a quick question or pipe in a file to keep the prompt
+out of your shell history.
 
-Build the CLI with Go 1.27.5 or later.
+## Install
+
+Download the archive for your system from [GitHub Releases](https://github.com/gulovar/cli/releases).
+Choose `amd64` for Intel and AMD processors or `arm64` for Apple silicon
+and other 64-bit ARM processors.
+
+| System | File |
+| --- | --- |
+| macOS | `darwin` tar.gz |
+| Windows | `windows` zip |
+| Linux | `linux` tar.gz |
+| FreeBSD, OpenBSD, NetBSD | `freebsd`, `openbsd`, or `netbsd` tar.gz |
+
+Verify the archive against the release's `checksums.txt`. Extract
+`gulovar` (on Windows, `gulovar.exe`) to a directory on your PATH.
+Run `gulovar version` to check the installation.
+
+With Go 1.27.5 or later, you can also build from a checkout.
 
 ```sh
-go build -o gulovar ./cmd/gulovar
-./gulovar --help
-./gulovar version
+go install ./cmd/gulovar
+gulovar --help
 ```
 
 ## Sign in
@@ -76,6 +94,20 @@ it's needed. Give the commit and pull request the same title, such as
 ```sh
 go vet ./...
 go test -race -shuffle=on ./...
+```
+
+## Releases
+
+A version tag such as `v0.1.0` on the current `main` commit starts the
+[release workflow](.github/workflows/release.yaml). It tests the archives,
+signs the checksums with Cosign and attaches build provenance to a draft.
+Review the draft before publishing. To verify a downloaded archive, set
+`tag` and `archive` to the release tag and local filename, then run
+
+```sh
+gh attestation verify "$archive" --repo gulovar/cli \
+  --source-ref "refs/tags/$tag" \
+  --signer-workflow gulovar/cli/.github/workflows/release.yaml
 ```
 
 ## License
