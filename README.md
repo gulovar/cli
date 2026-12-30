@@ -20,3 +20,25 @@ it's needed. Give the commit and pull request the same title, such as
 go vet ./...
 go test -race -shuffle=on ./...
 ```
+
+## Sign in
+
+Set the server address before your first sign-in. For the local development
+server, run the following in a POSIX shell.
+
+```sh
+export GULOVAR_BASE_URL=http://localhost:5173/v1
+gulovar auth login
+gulovar auth status
+```
+
+In PowerShell, set `$env:GULOVAR_BASE_URL = 'http://localhost:5173/v1'`.
+Remote servers require HTTPS. Enter your wallet access code and a fresh
+six-digit authenticator code at the hidden prompts.
+
+The CLI saves the server address and expiry in `~/.gulovar/session.json` and
+the one-hour key in `~/.gulovar/api-key`. Keep your home directory private.
+Only `gulovar api-key` prints the saved key. Anyone with it can spend credit.
+
+`gulovar auth logout` removes both files. Other copies of the key work
+until expiry or until you end all API keys in the web wallet.

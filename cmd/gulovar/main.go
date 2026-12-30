@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -33,6 +34,12 @@ func main() {
 	os.Exit(code)
 }
 
+type usageError struct{ error }
+
+func usage(format string, args ...any) error {
+	return usageError{fmt.Errorf(format, args...)}
+}
+
 func run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer) int {
 	root := newRoot()
 	root.SetArgs(args)
@@ -51,6 +58,9 @@ func run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 		return 0
 	}
 
+	if _, ok := errors.AsType[usageError](err); ok {
+		code = 2
+	}
 	_, _ = fmt.Fprintln(stderr, "Error:", err)
 	return code
 }
@@ -63,6 +73,7 @@ func newRoot() *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
+	root.AddCommand(authCommand(), keyCommand())
 	root.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "Print the Gulovar CLI version",
