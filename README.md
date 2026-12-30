@@ -10,17 +10,6 @@ go build -o gulovar ./cmd/gulovar
 ./gulovar version
 ```
 
-## Contributing
-
-Send a pull request against `main`. Keep it to one change and explain why
-it's needed. Give the commit and pull request the same title, such as
-`cli: show the installed version`. Add a test for each new behaviour.
-
-```sh
-go vet ./...
-go test -race -shuffle=on ./...
-```
-
 ## Sign in
 
 Set the server address before your first sign-in. For the local development
@@ -55,3 +44,36 @@ Wait for a new code and sign in to check your backup before adding credit.
 Deletion permanently removes all remaining credit and ends every API key
 for that wallet. The CLI cannot tell which wallet owns a local sign-in.
 If you deleted that wallet, run `gulovar auth logout` too.
+
+## Ask a model
+
+`gulovar models` is free and works before sign-in. In a terminal it shows
+short names next to model IDs. In a pipe it prints one full ID per line.
+
+```sh
+gulovar models
+gulovar chat -m qwen3-32b 'Explain DNS in one sentence.'
+gulovar chat -m Qwen/Qwen3-32B -n 512 < question.txt
+```
+
+A reply defaults to 256 tokens. Set `-n` between 1 and 8192. The encoded
+request can be up to 256 KiB. For private questions, use standard input
+to keep the text out of shell history. The CLI saves no chat history.
+
+Use `--json` with `models` or `chat` to print the full response.
+`chat --dry-run` prints the request without sending the question.
+A short name needs a catalogue lookup. A full ID works offline.
+
+Set `GULOVAR_API_KEY` to override the saved key for chat. The environment
+key goes to the configured server. A saved key only goes to its issuer.
+
+## Contributing
+
+Send a pull request against `main`. Keep it to one change and explain why
+it's needed. Give the commit and pull request the same title, such as
+`cli: show the installed version`. Add a test for each new behaviour.
+
+```sh
+go vet ./...
+go test -race -shuffle=on ./...
+```
