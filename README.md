@@ -2,7 +2,17 @@
 
 The official command-line client for Gulovar.
 
-[Install Gulovar](https://gulovar.com/docs/cli#installation)
+## Install
+
+Choose one method to build the CLI from source.
+
+| Tool | Command |
+| --- | --- |
+| [Homebrew](https://github.com/gulovar/homebrew-tap) | `brew install --HEAD gulovar/tap/gulovar` |
+| Go | `go install github.com/gulovar/cli/cmd/gulovar@latest` |
+| mise | `mise use -g go:github.com/gulovar/cli/cmd/gulovar@main` |
+
+Run `gulovar version` to check the installation.
 
 ## Ask a question
 
