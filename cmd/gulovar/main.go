@@ -1,4 +1,5 @@
 // Copyright Gulovar 2026
+// SPDX-License-Identifier: GPL-3.0-only
 
 // Command gulovar talks to the Gulovar inference gateway.
 package main
