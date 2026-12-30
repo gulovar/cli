@@ -74,8 +74,7 @@ func run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 func newRoot() *cobra.Command {
 	root := &cobra.Command{
 		Use:           "gulovar",
-		Short:         "Private access to open-weight models",
-		Example:       "gulovar models\ngulovar auth login\ngulovar chat -m qwen3-32b 'Explain DNS'",
+		Short:         "Gulovar CLI",
 		Version:       buildVersion(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
