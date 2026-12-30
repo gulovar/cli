@@ -77,7 +77,8 @@ func newRoot() *cobra.Command {
 		Short: "Private access to open-weight models",
 		Long: `Private access to open-weight models.
 
-Set GULOVAR_BASE_URL to your server URL ending in /v1.
+Default server: ` + defaultBaseURL + `
+Set GULOVAR_BASE_URL to use another server.
 Chat uses GULOVAR_API_KEY when set, otherwise your saved sign-in.`,
 		Example:       "  gulovar models\n  gulovar auth login\n  gulovar chat -m qwen3-32b 'Explain DNS'",
 		Version:       buildVersion(),

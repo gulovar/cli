@@ -17,6 +17,8 @@ import (
 	"time"
 )
 
+const defaultBaseURL = "https://api.gulovar.com/v1"
+
 // Both the wallet and inference APIs live at the same origin.
 type gateway string
 
@@ -30,7 +32,7 @@ func server() (gateway, error) {
 		address = string(saved.Origin)
 	}
 	if address == "" {
-		return "", usage("No server address. Set GULOVAR_BASE_URL to your server URL ending in /v1")
+		address = defaultBaseURL
 	}
 	u, err := url.Parse(address)
 	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || strings.Contains(address, "#") || (u.Path != "" && u.Path != "/" && u.Path != "/v1" && u.Path != "/v1/") {
@@ -85,7 +87,11 @@ func (g gateway) call(ctx context.Context, path, token string, body, result any)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("%s (%d)\n%s/docs/errors", failure(path, resp.StatusCode), resp.StatusCode, g)
+		docs := string(g)
+		if docs+"/v1" == defaultBaseURL {
+			docs = "https://gulovar.com"
+		}
+		return fmt.Errorf("%s (%d)\n%s/docs/errors", failure(path, resp.StatusCode), resp.StatusCode, docs)
 	}
 	const limit = 8 << 20
 	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))

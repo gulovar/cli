@@ -118,7 +118,7 @@ func TestSessionScope(t *testing.T) {
 
 func TestRejectUnsafeAddress(t *testing.T) {
 	isolate(t)
-	for _, value := range []string{"", "http://example.org", "https://user@host", "https://host/foo", "https://host/v1?foo", "https://host/#x"} {
+	for _, value := range []string{"http://example.org", "https://user@host", "https://host/foo", "https://host/v1?foo", "https://host/#x"} {
 		t.Run(value, func(t *testing.T) {
 			t.Setenv("GULOVAR_BASE_URL", value)
 			execute(t, 2, "", "auth", "login")
@@ -144,4 +144,21 @@ func TestLoginRefusesRedirect(t *testing.T) {
 	err := login(cmd, g, prompts(t, sampleCode, "012345"))
 	require.ErrorContains(t, err, "307")
 	execute(t, 1, "", "api-key")
+}
+
+func TestDefaultGateway(t *testing.T) {
+	isolate(t)
+	g, err := server()
+	require.NoError(t, err)
+	assert.Equal(t, gateway("https://api.gulovar.com"), g)
+	help, _ := execute(t, 0, "", "--help")
+	assert.Contains(t, help, "https://api.gulovar.com/v1")
+	require.NoError(t, saveSession(g, sampleKey, time.Now().Add(time.Hour)))
+	key, _ := execute(t, 0, "", "api-key")
+	assert.Equal(t, sampleKey+"\n", key)
+	t.Setenv("GULOVAR_BASE_URL", "http://localhost:5173/v1")
+	execute(t, 1, "", "api-key")
+	local, err := server()
+	require.NoError(t, err)
+	assert.Equal(t, gateway("http://localhost:5173"), local)
 }
