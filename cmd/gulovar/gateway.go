@@ -99,6 +99,8 @@ func failure(path string, status int) string {
 	switch status {
 	case 401:
 		return "check your access code and use a new authenticator code"
+	case 409:
+		return "wait for the active chat request to finish"
 	case 429:
 		return "too many attempts. Wait a minute and try again"
 	default:

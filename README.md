@@ -42,3 +42,16 @@ Only `gulovar api-key` prints the saved key. Anyone with it can spend credit.
 
 `gulovar auth logout` removes both files. Other copies of the key work
 until expiry or until you end all API keys in the web wallet.
+
+## Wallets
+
+Set `GULOVAR_BASE_URL` first. Run `gulovar wallet create` in a private
+terminal. Save the access code and authenticator setup key separately,
+then enter the six-digit code from your authenticator app. Both secrets
+appear in terminal scrollback. You have 15 minutes to finish setup.
+Wait for a new code and sign in to check your backup before adding credit.
+
+`gulovar wallet delete` asks for both factors and a typed confirmation.
+Deletion permanently removes all remaining credit and ends every API key
+for that wallet. The CLI cannot tell which wallet owns a local sign-in.
+If you deleted that wallet, run `gulovar auth logout` too.
