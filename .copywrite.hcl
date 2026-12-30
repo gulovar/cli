@@ -4,6 +4,7 @@
 schema_version = 1
 
 project {
+  header_ignore    = ["dist/**"]
   license          = "GPL-3.0-only"
   copyright_holder = "Gulovar"
   copyright_year   = 2026
