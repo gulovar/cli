@@ -151,8 +151,6 @@ func TestDefaultGateway(t *testing.T) {
 	g, err := server()
 	require.NoError(t, err)
 	assert.Equal(t, gateway("https://api.gulovar.com"), g)
-	help, _ := execute(t, 0, "", "--help")
-	assert.Contains(t, help, "https://api.gulovar.com/v1")
 	require.NoError(t, saveSession(g, sampleKey, time.Now().Add(time.Hour)))
 	key, _ := execute(t, 0, "", "api-key")
 	assert.Equal(t, sampleKey+"\n", key)

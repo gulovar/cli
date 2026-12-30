@@ -32,6 +32,7 @@ func TestCommandHelp(t *testing.T) {
 			assert.Empty(t, stderr)
 			long, _ := execute(t, 0, "", append(args, "--help")...)
 			topic, _ := execute(t, 0, "", append([]string{"help"}, args...)...)
+			assert.True(t, strings.HasPrefix(out, "gulovar "+tc.name+"\n"))
 			assert.Equal(t, out, long)
 			assert.Equal(t, out, topic)
 			assert.NotContains(t, out, "\x1b")
@@ -49,10 +50,15 @@ func TestHelpLayout(t *testing.T) {
 	plain, _ := execute(t, 0, "", "-h")
 	assert.NotContains(t, plain, "\x1b")
 	assert.NotContains(t, plain, "__complete")
+	assert.True(t, strings.HasPrefix(plain, "Gulovar CLI\n\nUsage:"))
+	assert.True(t, strings.HasSuffix(plain, "Print the CLI version\n"))
+	assert.NotContains(t, plain, "Examples")
+	assert.NotContains(t, plain, "Environment")
+	assert.NotContains(t, plain, "for command help.")
 	rest := plain
 	for _, text := range []string{"Usage:", "Models and chat", "  chat ", "  models ",
 		"Wallet and access", "  api-key ", "  auth ", "  wallet ", "Tools", "  completion ",
-		"  help ", "  version ", "Flags", "Examples", "Environment", "GULOVAR_BASE_URL", "GULOVAR_API_KEY"} {
+		"  help ", "  version ", "Flags", "-h, --help", "-v, --version"} {
 		var ok bool
 		_, rest, ok = strings.Cut(rest, text)
 		require.True(t, ok, "missing or out of order: %s", text)

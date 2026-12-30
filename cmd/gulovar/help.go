@@ -4,6 +4,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"io"
 	"os"
@@ -79,15 +80,11 @@ func (h helpPage) render(cmd *cobra.Command) {
 	if cmd.HasAvailableSubCommands() {
 		usage = path + " <command> [flags]"
 	}
-	title := h.style("1;32", path)
-	if cmd.Long != "" {
-		h.line(title)
-		h.line(strings.TrimSpace(cmd.Long))
-	} else if len(path)+len(cmd.Short)+5 > h.width {
-		h.line(title)
-		h.line(cmd.Short)
+	if cmd.HasParent() {
+		h.line(h.style("1;32", path))
+		h.line(strings.TrimSpace(cmp.Or(cmd.Long, cmd.Short)))
 	} else {
-		h.line(title + "  ·  " + cmd.Short)
+		h.line(h.style("1;32", cmd.Short))
 	}
 	h.line("\n" + h.style("1;32", "Usage:") + "  " + h.style("1", usage))
 
@@ -106,12 +103,7 @@ func (h helpPage) render(cmd *cobra.Command) {
 			h.line("  " + h.style("1", example))
 		}
 	}
-	if !cmd.HasParent() {
-		h.section("Environment")
-		h.row("GULOVAR_BASE_URL", "API endpoint (default "+defaultBaseURL+")", 21)
-		h.row("GULOVAR_API_KEY", "Override the saved key for chat", 21)
-	}
-	if cmd.HasAvailableSubCommands() {
+	if cmd.HasParent() && cmd.HasAvailableSubCommands() {
 		h.line("\nRun " + h.style("36", path+" <command> -h") + " for command help.")
 	}
 }
