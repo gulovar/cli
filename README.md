@@ -96,6 +96,12 @@ go vet ./...
 go test -race -shuffle=on ./...
 ```
 
+With GNU Make and a POSIX shell, run `make` to build the local binary,
+`make check` to check formatting and dependencies and run vet, and
+`make test` to run the race detector. Run `make help` for all targets.
+`make snapshot` requires GoReleaser v2 and replaces the local `dist/`
+directory with unsigned archives. It never tags or publishes a release.
+
 ## Releases
 
 A version tag such as `v0.1.0` on the current `main` commit starts the
