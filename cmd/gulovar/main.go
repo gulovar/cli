@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"runtime/debug"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -61,19 +62,28 @@ func run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 	if _, ok := errors.AsType[usageError](err); ok {
 		code = 2
 	}
-	_, _ = fmt.Fprintln(stderr, "Error:", err)
+	message := err.Error()
+	if strings.HasPrefix(message, "unknown command ") {
+		message = "Unknown" + message[len("unknown"):]
+	}
+	_, _ = fmt.Fprintln(stderr, "Error:", message)
 	return code
 }
 
 func newRoot() *cobra.Command {
 	root := &cobra.Command{
-		Use:           "gulovar",
-		Short:         "Private access to open-weight models",
+		Use:   "gulovar",
+		Short: "Private access to open-weight models",
+		Long: `Private access to open-weight models.
+
+Set GULOVAR_BASE_URL to your server URL ending in /v1.
+Chat uses GULOVAR_API_KEY when set, otherwise your saved sign-in.`,
+		Example:       "  gulovar models\n  gulovar auth login\n  gulovar chat -m qwen3-32b 'Explain DNS'",
 		Version:       buildVersion(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.AddCommand(authCommand(), keyCommand(), walletCommand())
+	root.AddCommand(authCommand(), keyCommand(), walletCommand(), modelsCommand(), chatCommand())
 	root.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "Print the Gulovar CLI version",
