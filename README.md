@@ -1,12 +1,8 @@
 # Gulovar CLI
 
-Chat with open-weight models from your terminal.
+The official command-line client for Gulovar.
 
-## Install
-
-```sh
-go install github.com/gulovar/cli/cmd/gulovar@latest
-```
+[Install Gulovar](https://gulovar.com/docs/cli#installation)
 
 ## Ask a question
 
