@@ -26,13 +26,16 @@ type chatOptions struct {
 func chatCommand() *cobra.Command {
 	var opts chatOptions
 	cmd := &cobra.Command{
-		Use: "chat -m MODEL [message...]", Short: "Ask one question from arguments or standard input",
-		Example: "  gulovar chat -m qwen3-32b 'Explain DNS'\n  gulovar chat -m Qwen/Qwen3-32B -n 512 < question.txt",
+		Use: "chat -m MODEL [message...]", GroupID: "inference",
+		Short:   "Send a prompt to a model",
+		Long:    "Send a prompt from the command line or standard input.",
+		Example: "gulovar chat -m qwen3-32b 'Explain DNS'\ngulovar chat -m Qwen/Qwen3-32B -n 512 < question.txt",
 		RunE:    opts.run,
 	}
+	cmd.Flags().SortFlags = false
 	cmd.Flags().StringVarP(&opts.model, "model", "m", "", "Full model ID or short name")
-	cmd.Flags().IntVarP(&opts.tokens, "max-tokens", "n", 256, "Maximum reply length in tokens (1 to 8192)")
-	cmd.Flags().BoolVar(&opts.dryRun, "dry-run", false, "Print the request without sending the prompt (short names need a lookup)")
+	cmd.Flags().IntVarP(&opts.tokens, "max-tokens", "n", 256, "Maximum reply length in tokens, 1 to 8192")
+	cmd.Flags().BoolVar(&opts.dryRun, "dry-run", false, "Preview request JSON (short names need a lookup)")
 	cmd.Flags().BoolVar(&opts.asJSON, "json", false, "Print the full response as JSON")
 	return cmd
 }

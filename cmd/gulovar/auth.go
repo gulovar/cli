@@ -16,7 +16,8 @@ import (
 
 func authCommand() *cobra.Command {
 	auth := &cobra.Command{
-		Use: "auth", Short: "Manage your local sign-in", Args: cobra.NoArgs,
+		Use: "auth", GroupID: "access",
+		Short: "Sign in, sign out, or check your session", Args: cobra.NoArgs,
 		RunE: func(*cobra.Command, []string) error { return usage("use gulovar auth login, logout, or status") },
 	}
 	auth.AddCommand(&cobra.Command{
@@ -58,7 +59,8 @@ func authCommand() *cobra.Command {
 
 func keyCommand() *cobra.Command {
 	return &cobra.Command{
-		Use: "api-key", Short: "Print the saved API key for another program", Args: cobra.NoArgs,
+		Use: "api-key", GroupID: "access",
+		Short: "Print the saved API key for another program", Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			g, err := server()
 			if err != nil {
