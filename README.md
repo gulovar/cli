@@ -4,13 +4,23 @@ The official command-line client for Gulovar.
 
 ## Install
 
-Choose one method to build the CLI from source.
+### [Homebrew](https://github.com/gulovar/homebrew-tap)
 
-| Tool | Command |
-| --- | --- |
-| [Homebrew](https://github.com/gulovar/homebrew-tap) | `brew install --HEAD gulovar/tap/gulovar` |
-| Go | `go install github.com/gulovar/cli/cmd/gulovar@latest` |
-| mise | `mise use -g go:github.com/gulovar/cli/cmd/gulovar@main` |
+```sh
+brew install --HEAD gulovar/tap/gulovar
+```
+
+### Go
+
+```sh
+go install github.com/gulovar/cli/cmd/gulovar@latest
+```
+
+### mise
+
+```sh
+mise use -g go:github.com/gulovar/cli/cmd/gulovar@main
+```
 
 Run `gulovar version` to check the installation.
 
