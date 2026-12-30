@@ -6,27 +6,21 @@ out of your shell history.
 
 ## Install
 
-Download the archive for your system from [GitHub Releases](https://github.com/gulovar/cli/releases).
-Choose `amd64` for Intel and AMD processors or `arm64` for Apple silicon
-and other 64-bit ARM processors.
-
-| System | File |
-| --- | --- |
-| macOS | `darwin` tar.gz |
-| Windows | `windows` zip |
-| Linux | `linux` tar.gz |
-| FreeBSD, OpenBSD, NetBSD | `freebsd`, `openbsd`, or `netbsd` tar.gz |
-
-Verify the archive against the release's `checksums.txt`. Extract
-`gulovar` (on Windows, `gulovar.exe`) to a directory on your PATH.
-Run `gulovar version` to check the installation.
-
-With Go 1.27.5 or later, you can also build from a checkout.
+With Go 1.27.5 or later, install from a checkout.
 
 ```sh
 go install ./cmd/gulovar
 gulovar --help
 ```
+
+Prebuilt binaries will be available from [GitHub Releases](https://github.com/gulovar/cli/releases).
+Choose `amd64` for Intel and AMD processors or `arm64` for Apple silicon
+and other 64-bit ARM processors. Windows uses a ZIP file. Linux, macOS
+(`darwin`), FreeBSD, OpenBSD and NetBSD use tar.gz archives.
+
+Verify the archive against the release's `checksums.txt`. Extract
+`gulovar` (on Windows, `gulovar.exe`) to a directory on your PATH.
+Run `gulovar version` to check the installation.
 
 ## Sign in
 
@@ -85,36 +79,7 @@ A short name needs a catalogue lookup. A full ID works offline.
 Set `GULOVAR_API_KEY` to override the saved key for chat. The environment
 key goes to the configured server. A saved key only goes to its issuer.
 
-## Contributing
-
-Send a pull request against `main`. Keep it to one change and explain why
-it's needed. Give the commit and pull request the same title, such as
-`cli: show the installed version`. Add a test for each new behaviour.
-
-```sh
-go vet ./...
-go test -race -shuffle=on ./...
-```
-
-With GNU Make and a POSIX shell, run `make` to build the local binary,
-`make check` to check formatting and dependencies and run vet, and
-`make test` to run the race detector. Run `make help` for all targets.
-`make snapshot` requires GoReleaser v2 and replaces the local `dist/`
-directory with unsigned archives. It never tags or publishes a release.
-
-## Releases
-
-A version tag such as `v0.1.0` on the current `main` commit starts the
-[release workflow](.github/workflows/release.yaml). It tests the archives,
-signs the checksums with Cosign and attaches build provenance to a draft.
-Review the draft before publishing. To verify a downloaded archive, set
-`tag` and `archive` to the release tag and local filename, then run
-
-```sh
-gh attestation verify "$archive" --repo gulovar/cli \
-  --source-ref "refs/tags/$tag" \
-  --signer-workflow gulovar/cli/.github/workflows/release.yaml
-```
+[Contributing and release instructions](CONTRIBUTING.md)
 
 ## License
 
