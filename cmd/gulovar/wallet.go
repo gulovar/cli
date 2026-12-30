@@ -15,8 +15,9 @@ import (
 
 func walletCommand() *cobra.Command {
 	wallet := &cobra.Command{
-		Use: "wallet", Short: "Create or permanently delete a wallet",
-		Args: cobra.NoArgs, RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
+		Use: "wallet", GroupID: "access",
+		Short: "Create or permanently delete a wallet",
+		Args:  cobra.NoArgs, RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 	}
 	wallet.AddCommand(walletAction("create", "Set up a wallet with an authenticator app", createWallet),
 		walletAction("delete", "Permanently delete a wallet, its balance and its API keys", deleteWallet))

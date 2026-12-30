@@ -47,7 +47,8 @@ func (g gateway) models(ctx context.Context) ([]model, json.RawMessage, error) {
 func modelsCommand() *cobra.Command {
 	var asJSON bool
 	cmd := &cobra.Command{
-		Use: "models", Short: "List available models without signing in", Args: cobra.NoArgs,
+		Use: "models", GroupID: "inference",
+		Short: "List models and their short names", Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			g, err := server()
 			if err != nil {

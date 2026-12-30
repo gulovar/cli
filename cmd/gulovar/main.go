@@ -73,21 +73,24 @@ func run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 
 func newRoot() *cobra.Command {
 	root := &cobra.Command{
-		Use:   "gulovar",
-		Short: "Private access to open-weight models",
-		Long: `Private access to open-weight models.
-
-Default server: ` + defaultBaseURL + `
-Set GULOVAR_BASE_URL to use another server.
-Chat uses GULOVAR_API_KEY when set, otherwise your saved sign-in.`,
-		Example:       "  gulovar models\n  gulovar auth login\n  gulovar chat -m qwen3-32b 'Explain DNS'",
+		Use:           "gulovar",
+		Short:         "Private access to open-weight models",
+		Example:       "gulovar models\ngulovar auth login\ngulovar chat -m qwen3-32b 'Explain DNS'",
 		Version:       buildVersion(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
+	root.SetHelpFunc(showHelp)
+	root.AddGroup(
+		&cobra.Group{ID: "inference", Title: "Models and chat"},
+		&cobra.Group{ID: "access", Title: "Wallet and access"},
+		&cobra.Group{ID: "tools", Title: "Tools"},
+	)
+	root.SetHelpCommandGroupID("tools")
+	root.SetCompletionCommandGroupID("tools")
 	root.AddCommand(authCommand(), keyCommand(), walletCommand(), modelsCommand(), chatCommand())
 	root.AddCommand(&cobra.Command{
-		Use:   "version",
+		Use: "version", GroupID: "tools",
 		Short: "Print the Gulovar CLI version",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
