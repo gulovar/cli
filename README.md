@@ -77,3 +77,8 @@ it's needed. Give the commit and pull request the same title, such as
 go vet ./...
 go test -race -shuffle=on ./...
 ```
+
+## License
+
+Copyright Gulovar 2026. Distributed under the [GNU General Public License,
+version 3 only](LICENSE) (GPL-3.0-only).
