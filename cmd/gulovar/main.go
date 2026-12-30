@@ -73,7 +73,7 @@ func newRoot() *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.AddCommand(authCommand(), keyCommand())
+	root.AddCommand(authCommand(), keyCommand(), walletCommand())
 	root.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "Print the Gulovar CLI version",
