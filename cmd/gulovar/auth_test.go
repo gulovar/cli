@@ -1,4 +1,4 @@
-// Copyright Gulovar 2026
+// Copyright Gulovar 2026, 2027
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
