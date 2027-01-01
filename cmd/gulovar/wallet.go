@@ -52,7 +52,7 @@ var (
 
 func createWallet(cmd *cobra.Command, g gateway, ask prompt) error {
 	var setup struct{ Code, Secret string }
-	if err := g.call(cmd.Context(), "/api/create", "", struct{}{}, &setup); err != nil {
+	if err := g.call(cmd.Context(), "/v1/wallet/create", "", struct{}{}, &setup); err != nil {
 		return err
 	}
 	if !accessPattern.MatchString(setup.Code) || !setupPattern.MatchString(setup.Secret) {
@@ -67,7 +67,7 @@ func createWallet(cmd *cobra.Command, g gateway, ask prompt) error {
 		return err
 	}
 	var session walletSession
-	if err = g.call(cmd.Context(), "/api/activate", "", input, &session); err != nil {
+	if err = g.call(cmd.Context(), "/v1/wallet/activate", "", input, &session); err != nil {
 		return err
 	}
 	cmd.PrintErrln("Wallet created. Wait for a new code, then run gulovar auth login to check your backup.")
@@ -82,7 +82,7 @@ func (s walletSession) lock(ctx context.Context, g gateway) error {
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer cancel()
 	var reply struct{ Locked bool }
-	err := g.call(ctx, "/api/lock", s.Token, struct{}{}, &reply)
+	err := g.call(ctx, "/v1/wallet/sessions/end", s.Token, struct{}{}, &reply)
 	if err != nil {
 		return fmt.Errorf("lock wallet: %w", err)
 	}
@@ -100,7 +100,7 @@ func deleteWallet(cmd *cobra.Command, g gateway, ask prompt) (err error) {
 		return err
 	}
 	var session walletSession
-	if err = g.call(cmd.Context(), "/api/unlock", "", input, &session); err != nil {
+	if err = g.call(cmd.Context(), "/v1/wallet/sessions/create", "", input, &session); err != nil {
 		return err
 	}
 	if !walletPattern.MatchString(session.Token) {
@@ -121,7 +121,7 @@ func deleteWallet(cmd *cobra.Command, g gateway, ask prompt) (err error) {
 		return errors.New("cancelled. Wallet kept")
 	}
 	var reply struct{ Deleted bool }
-	if err = g.call(cmd.Context(), "/api/delete", session.Token, struct{}{}, &reply); err != nil {
+	if err = g.call(cmd.Context(), "/v1/wallet/delete", session.Token, struct{}{}, &reply); err != nil {
 		return err
 	}
 	if !reply.Deleted {

@@ -20,10 +20,10 @@ func TestWallet(t *testing.T) {
 		paths   []string
 		failure string
 	}{
-		{"create", []string{"123456"}, []string{"create", "activate", "lock"}, ""},
-		{"cancel", []string{sampleCode, "123456", "no"}, []string{"unlock", "lock"}, "cancelled"},
-		{"delete", []string{sampleCode, "123456", "DELETE"}, []string{"unlock", "delete"}, ""},
-		{"busy", []string{sampleCode, "123456", "DELETE"}, []string{"unlock", "delete", "lock"}, "409"},
+		{"create", []string{"123456"}, []string{"create", "activate", "sessions/end"}, ""},
+		{"cancel", []string{sampleCode, "123456", "no"}, []string{"sessions/create", "sessions/end"}, "cancelled"},
+		{"delete", []string{sampleCode, "123456", "DELETE"}, []string{"sessions/create", "delete"}, ""},
+		{"busy", []string{sampleCode, "123456", "DELETE"}, []string{"sessions/create", "delete", "sessions/end"}, "409"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			token := strings.Repeat("x", 43)
@@ -31,9 +31,9 @@ func TestWallet(t *testing.T) {
 			g := serve(t, func(w http.ResponseWriter, r *http.Request) {
 				assert.Equal(t, http.MethodPost, r.Method)
 				assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
-				path := strings.TrimPrefix(r.URL.Path, "/api/")
+				path := strings.TrimPrefix(r.URL.Path, "/v1/wallet/")
 				paths = append(paths, path)
-				if path == "lock" || path == "delete" {
+				if path == "sessions/end" || path == "delete" {
 					assert.Equal(t, "Bearer "+token, r.Header.Get("Authorization"))
 				} else {
 					assert.Empty(t, r.Header.Get("Authorization"))
@@ -42,7 +42,7 @@ func TestWallet(t *testing.T) {
 				switch path {
 				case "create":
 					_ = enc.Encode(map[string]string{"code": sampleCode, "secret": strings.Repeat("A", 32)})
-				case "activate", "unlock":
+				case "activate", "sessions/create":
 					var got factors
 					assert.NoError(t, json.NewDecoder(r.Body).Decode(&got))
 					assert.Equal(t, factors{sampleCode, "123456"}, got)
@@ -53,7 +53,7 @@ func TestWallet(t *testing.T) {
 						return
 					}
 					_ = enc.Encode(map[string]bool{"deleted": true})
-				case "lock":
+				case "sessions/end":
 					_ = enc.Encode(map[string]bool{"locked": true})
 				default:
 					t.Errorf("unexpected path %s", path)
