@@ -1,4 +1,4 @@
-// Copyright Gulovar 2026
+// Copyright Gulovar 2026, 2027
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -66,7 +66,7 @@ func command(t *testing.T) (*cobra.Command, *bytes.Buffer) {
 func TestLogin(t *testing.T) {
 	g := serve(t, func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "POST", r.Method)
-		assert.Equal(t, "/v1/auth", r.URL.Path)
+		assert.Equal(t, "/v1/wallet/keys/create", r.URL.Path)
 		assert.Empty(t, r.Header.Get("Authorization"))
 		var got factors
 		assert.NoError(t, json.NewDecoder(r.Body).Decode(&got))
@@ -137,7 +137,7 @@ func TestLoginRejectsPipedFactors(t *testing.T) {
 
 func TestLoginRefusesRedirect(t *testing.T) {
 	g := serve(t, func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/v1/auth", r.URL.Path)
+		assert.Equal(t, "/v1/wallet/keys/create", r.URL.Path)
 		http.Redirect(w, r, "/other", http.StatusTemporaryRedirect)
 	})
 	cmd, _ := command(t)

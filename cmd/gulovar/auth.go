@@ -1,4 +1,4 @@
-// Copyright Gulovar 2026
+// Copyright Gulovar 2026, 2027
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -159,7 +159,7 @@ func login(cmd *cobra.Command, g gateway, ask prompt) error {
 		Seconds int    `json:"expires_in"`
 	}
 	start := time.Now()
-	if err = g.call(cmd.Context(), "/v1/auth", "", input, &reply); err != nil {
+	if err = g.call(cmd.Context(), "/v1/wallet/keys/create", "", input, &reply); err != nil {
 		return err
 	}
 	if !keyPattern.MatchString(reply.Key) || reply.Seconds < 1 || reply.Seconds > 3600 {
